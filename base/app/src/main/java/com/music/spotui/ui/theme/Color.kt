@@ -103,7 +103,8 @@ val AppBackground: Color get() {
     else com.music.spotui.extensions.ExtensionLook.color(app.myspoti.extensions.UiStyle.BACKGROUND)
         ?: if (StarryNightPref.enabled.value) Color.Transparent
         else when (LookPref.look) {
-            Look.CLASSIC, Look.IMMERSIVE, Look.STARRY_NIGHT -> Color(0xFF0A1422)
+            Look.CLASSIC, Look.IMMERSIVE -> Color(0xFF080910)
+            Look.STARRY_NIGHT -> Color(0xFF0A1422)
             Look.SPOTIFUSION -> SpotifusionBackground
             Look.GLASSIFY -> GlassifyBackground
             Look.LIQUID_MUSIC -> LiquidMusicBackground
@@ -135,7 +136,7 @@ val AppAccent: Color get() =
             ?: com.music.spotui.data.api.SupportReminder.accentColor.takeUnless {
                 it == com.music.spotui.data.api.SupportReminder.Accent.GREEN.color
             }
-            ?: StarryAccent)
+            ?: HypersonicViolet)
 
 /**
  * The accent each Look brings of its own (null for Astral Basic, which follows Material You / the chosen
@@ -205,11 +206,12 @@ val StarryBlue = Color(0xFF4687D6)
 val StarrySubtext = Color(0xFFADB5BD)
 
 /** Astral brand palette. */
-val AstralMidnight = Color(0xFF060F2B)
-val AstralNavy = Color(0xFF0B1B45)
-val AstralTrailLight = Color(0xFFB5D4F4)
-val AstralTrailMid = Color(0xFF85B7EB)
-val AstralLavender = Color(0xFFCECBF6)
+val HypersonicViolet = Color(0xFFAA90FF)
+val AstralMidnight = Color(0xFF080910)
+val AstralNavy = Color(0xFF21133D)
+val AstralTrailLight = Color(0xFFE9E4FF)
+val AstralTrailMid = Color(0xFF46F5E6)
+val AstralLavender = Color(0xFFC4A8FF)
 
 /** Primary text and icons. */
 val AppText: Color = Color.White

@@ -48,7 +48,7 @@ android {
     defaultConfig {
         // ECLIPSE X ULTRA: its own ids, so it installs next to the original Astral (app.astral*).
         applicationId = if (automixLab) "app.astral.eclipsex.automixlab" else if (findProperty("overDev") != null) "app.astral.eclipsex.overdev" else if (beta) "app.astral.eclipsex.beta" else "app.astral.eclipsex"
-        manifestPlaceholders["appLabel"] = if (automixLab) "Eclipse X Mix Lab" else if (beta) "Eclipse X Beta" else "Eclipse X"
+        manifestPlaceholders["appLabel"] = if (automixLab) "S7S REMIX Mix Lab" else if (beta) "S7S REMIX Beta" else "S7S REMIX"
         // The adb command line (com.music.spotui.cli): betas and debug builds only.
         manifestPlaceholders["cliEnabled"] = beta.toString()
         minSdk = 29

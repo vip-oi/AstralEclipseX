@@ -1,10 +1,10 @@
 
-name: Build ASTRAL ECLIPSE X ULTRA
+name: Build S7S REMIX HYPERSONIC
 
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, s7s-remix-hypersonic]
 
 jobs:
   build:
@@ -51,6 +51,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: AstralEclipseX-arm64
+          name: S7S-REMIX-arm64
           path: base/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
