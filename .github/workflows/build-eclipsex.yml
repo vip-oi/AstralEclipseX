@@ -26,7 +26,7 @@ jobs:
           test -x "$SDKMANAGER"
           "$SDKMANAGER" --version
           yes | "$SDKMANAGER" --licenses > /dev/null || true
-          "$SDKMANAGER" "platforms;android-37" "platform-tools"
+          "$SDKMANAGER" --list --channel=3
           echo "sdk.dir=$ANDROID_HOME" > base/local.properties
 
       - uses: gradle/actions/setup-gradle@v4
