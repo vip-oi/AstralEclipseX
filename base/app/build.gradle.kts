@@ -26,7 +26,7 @@ val ABI_NAMES = mapOf("arm64-v8a" to "ARMv8", "armeabi-v7a" to "ARMv7")
  * so their update check, which installs only its own package, opens the release page for these
  * instead of trying an APK it cannot install over itself.
  */
-val APK_NAME = "Astral"
+val APK_NAME = "AstralEclipseX"
 
 android {
     testOptions {
@@ -46,8 +46,9 @@ android {
     // "-beta" as in UpdateChecker.isBeta, one predicate for the app id, the label and the log stripping.
     val beta = findProperty("appVersionName") == null || version.contains("-beta")
     defaultConfig {
-        applicationId = if (automixLab) "app.astral.automixlab" else if (findProperty("overDev") != null) "com.astral.beta" else if (beta) "app.astral.beta" else "app.astral"
-        manifestPlaceholders["appLabel"] = if (automixLab) "Astral Mix Lab" else if (beta) "Astral Beta" else "Astral"
+        // ECLIPSE X ULTRA: its own ids, so it installs next to the original Astral (app.astral*).
+        applicationId = if (automixLab) "app.astral.eclipsex.automixlab" else if (findProperty("overDev") != null) "app.astral.eclipsex.overdev" else if (beta) "app.astral.eclipsex.beta" else "app.astral.eclipsex"
+        manifestPlaceholders["appLabel"] = if (automixLab) "Eclipse X Mix Lab" else if (beta) "Eclipse X Beta" else "Eclipse X"
         // The adb command line (com.music.spotui.cli): betas and debug builds only.
         manifestPlaceholders["cliEnabled"] = beta.toString()
         minSdk = 29
@@ -58,7 +59,7 @@ android {
         // GitHub "owner/repo" whose releases the app checks for updates; empty = off
         // (local builds). CI sets it to the repository it builds.
         // Not in the dev and Mix Lab builds (below): no release carries their app id.
-        buildConfigField("String", "UPDATE_REPO", "\"${if (automixLab) "" else (findProperty("updateRepo") as String?) ?: System.getenv("MYSPOTI_UPDATE_REPO") ?: "Martinikaws/Astral"}\"")
+        buildConfigField("String", "UPDATE_REPO", "\"${if (automixLab) "" else (findProperty("updateRepo") as String?) ?: System.getenv("MYSPOTI_UPDATE_REPO") ?: ""}\"")
         buildConfigField("String", "APK_NAME", "\"$APK_NAME\"")
         // -Pabis=arm64-v8a: one APK for one phone (the test builds). Without it, the ABI splits below.
         (findProperty("abis") as String?)?.let { ndk { abiFilters += it.split(",") } }

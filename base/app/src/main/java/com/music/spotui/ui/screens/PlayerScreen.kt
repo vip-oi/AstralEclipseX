@@ -1201,7 +1201,11 @@ private fun ElapsedLabel(playing: Boolean, override: Long?, position: () -> Long
     Text(text = format(override ?: now), color = Color.White.copy(alpha = 0.7f), fontSize = 13.sp, lineHeight = 14.sp)
 }
 
-/** Thin Spotify-style seek bar: 2dp track, small white thumb, drag to scrub. */
+/**
+ * The player's seek bar. ECLIPSE X ULTRA: delegates to [com.music.spotui.ui.components.EclipseSeekBar]
+ * (glowing waveform, springy thumb, haptic ticks); the contract (progress read while drawing,
+ * onDrag/onRelease, accessibility semantics) is unchanged from the Spotify-style bar it replaces.
+ */
 @Composable
 fun SpotifySeekBar(
     fraction: () -> Float,
@@ -1209,56 +1213,13 @@ fun SpotifySeekBar(
     onRelease: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var widthPx by remember { mutableStateOf(1f) }
-    val seekDescription = stringResource(R.string.playback_seek_description)
-    // Read only in semantics: playback ticks do not recompose the player.
-    // Whole percent updates also avoid publishing a new semantic value every frame.
-    val semanticProgress = remember(fraction) {
-        derivedStateOf {
-            val value = fraction()
-            if (value.isFinite()) (value.coerceIn(0f, 1f) * 100f).roundToInt() / 100f else 0f
-        }
-    }
-    androidx.compose.foundation.Canvas(
-        modifier = modifier
-            .height(24.dp)
-            // Its own layer: each tick of the clock re-records only the bar. Without it the
-            // tick invalidated the player's whole layer (cover included): ~5 ms of UI thread
-            // per tick at 15 ticks a second, measured with Perfetto.
-            .graphicsLayer()
-            .semantics {
-                contentDescription = seekDescription
-                progressBarRangeInfo = ProgressBarRangeInfo(semanticProgress.value, 0f..1f)
-                setProgress { requested ->
-                    if (!requested.isFinite()) return@setProgress false
-                    onDrag(requested.coerceIn(0f, 1f))
-                    onRelease()
-                    true
-                }
-            }
-            .onSizeChanged { widthPx = it.width.toFloat().coerceAtLeast(1f) }
-            .pointerInput(Unit) {
-                detectTapGestures { o -> onDrag((o.x / widthPx).coerceIn(0f, 1f)); onRelease() }
-            }
-            .pointerInput(Unit) {
-                detectHorizontalDragGestures(
-                    onDragStart = { o -> onDrag((o.x / widthPx).coerceIn(0f, 1f)) },
-                    onDragEnd = { onRelease() },
-                    onDragCancel = { onRelease() },
-                ) { change, _ ->
-                    change.consume()
-                    onDrag((change.position.x / widthPx).coerceIn(0f, 1f))
-                }
-            }
-    ) {
-        val y = size.height / 2
-        // Official: a hairline track and a small knob (the old one was thicker and bigger).
-        val track = 2.dp.toPx()
-        val f = fraction().coerceIn(0f, 1f)
-        drawLine(Color.White.copy(alpha = 0.3f), androidx.compose.ui.geometry.Offset(0f, y), androidx.compose.ui.geometry.Offset(size.width, y), track, androidx.compose.ui.graphics.StrokeCap.Round)
-        drawLine(Color.White, androidx.compose.ui.geometry.Offset(0f, y), androidx.compose.ui.geometry.Offset(size.width * f, y), track, androidx.compose.ui.graphics.StrokeCap.Round)
-        drawCircle(Color.White, radius = 5.dp.toPx(), center = androidx.compose.ui.geometry.Offset(size.width * f, y))
-    }
+    com.music.spotui.ui.components.EclipseSeekBar(
+        fraction = fraction,
+        onDrag = onDrag,
+        onRelease = onRelease,
+        modifier = modifier,
+        energy = { com.music.spotui.ui.components.currentTrackEnergy() },
+    )
 }
 
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
